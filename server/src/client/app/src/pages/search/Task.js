@@ -49,10 +49,8 @@ export class TaskItem extends React.Component {
                 created <FontAwesomeIcon icon="clock" />{" "}{this.props.object.date}<br />
                 <MetaTag type={"likes"} value={this.props.object.nr_of_likes} />
                 <MetaTag type={"issues"} value={this.props.object.nr_of_issues} />
-                <MetaTag type={"downvotes"} value={this.props.object.nr_of_downvotes} />
                 <MetaTag type={"downloads"} value={this.props.object.nr_of_downloads} />
                 <MetaTag type={"runs"} value={this.props.object.runs} />
-                {/*{" "}by{" "} <Grid item md={2} ><MetaDownvotes value={this.props.object.downvotes} /></Grid>*/}
               </Grid>
             </Grid>
             {this.props.tags[0] !== undefined && this.props.tags[0].length > 0 && (

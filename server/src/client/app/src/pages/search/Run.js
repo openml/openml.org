@@ -84,10 +84,6 @@ export class RunItem extends React.Component {
                   value={this.props.object.nr_of_issues}
                 />
                 <MetaTag
-                  type={"downvotes"}
-                  value={this.props.object.nr_of_downvotes}
-                />
-                <MetaTag
                   type={"downloads"}
                   value={this.props.object.nr_of_downloads}
                 />

@@ -7,7 +7,6 @@ import {
   Heart,
   CloudDownload,
   Settings,
-  ThumbsDown,
   AlertCircle,
   FlaskConical,
 } from "lucide-react";
@@ -54,7 +53,6 @@ export function TaskHeader({ task, runCount }: TaskHeaderProps) {
 
   // Stats
   const likes = task.nr_of_likes ?? 0;
-  const downvotes = task.nr_of_downvotes ?? 0;
   const issues = task.nr_of_issues ?? 0;
   const downloads = task.nr_of_downloads ?? 0;
 
@@ -145,18 +143,12 @@ export function TaskHeader({ task, runCount }: TaskHeaderProps) {
             )}
           </div>
 
-          {/* LINE 3: Stats (Likes, Downvotes, Issues, Downloads, Runs) */}
+          {/* LINE 3: Stats (Likes, Issues, Downloads, Runs) */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
             {/* Likes */}
             <div className="flex items-center gap-1">
               <Heart className="h-4 w-4 fill-purple-500 text-purple-500" />
               <span>{likes} likes</span>
-            </div>
-
-            {/* Downvotes */}
-            <div className="text-muted-foreground flex items-center gap-1">
-              <ThumbsDown className="h-4 w-4" />
-              <span>{downvotes} downvotes</span>
             </div>
 
             {/* Issues (Warning/Error count) */}
