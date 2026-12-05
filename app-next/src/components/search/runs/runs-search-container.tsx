@@ -21,7 +21,6 @@ import {
   Heart,
   CloudDownload,
   MessageCircle,
-  ThumbsDown,
   ArrowUpDown,
   ArrowUp,
   ArrowDown,
@@ -79,7 +78,6 @@ interface RunResult {
   nr_of_likes?: { raw: number };
   nr_of_downloads?: { raw: number };
   nr_of_issues?: { raw: number };
-  nr_of_downvotes?: { raw: number };
   [key: string]: unknown;
 }
 
@@ -716,13 +714,6 @@ function RunListView({ results }: { results: EnhancedRunResult[] }) {
                   <MessageCircle className="h-3 w-3 text-orange-500" />
                   {result.nr_of_issues?.raw || 0}
                 </span>
-                {result.nr_of_downvotes?.raw &&
-                  result.nr_of_downvotes.raw > 0 && (
-                    <span className="flex items-center gap-1">
-                      <ThumbsDown className="h-3 w-3 text-red-500" />
-                      {result.nr_of_downvotes.raw}
-                    </span>
-                  )}
               </div>
             </div>
             <Link

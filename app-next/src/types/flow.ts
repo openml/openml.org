@@ -42,7 +42,6 @@ export interface Flow {
   // Statistics
   runs?: number;
   nr_of_likes?: number;
-  nr_of_downvotes?: number;
   nr_of_issues?: number;
   nr_of_downloads?: number;
   total_downloads?: number;

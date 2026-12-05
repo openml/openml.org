@@ -4,7 +4,6 @@ import {
   Hash,
   Heart,
   CloudDownload,
-  ThumbsDown,
   AlertCircle,
   FlaskConical,
   GitBranch,
@@ -52,7 +51,6 @@ export function FlowHeader({ flow, runCount }: FlowHeaderProps) {
 
   // Stats
   const likes = flow.nr_of_likes ?? 0;
-  const downvotes = flow.nr_of_downvotes ?? 0;
   const issues = flow.nr_of_issues ?? 0;
   const downloads = flow.nr_of_downloads ?? 0;
 
@@ -139,12 +137,6 @@ export function FlowHeader({ flow, runCount }: FlowHeaderProps) {
               <div className="flex items-center gap-1">
                 <Heart className="h-4 w-4 fill-purple-500 text-purple-500" />
                 <span>{likes} likes</span>
-              </div>
-
-              {/* Downvotes */}
-              <div className="text-muted-foreground flex items-center gap-1">
-                <ThumbsDown className="h-4 w-4" />
-                <span>{downvotes} downvotes</span>
               </div>
 
               {/* Issues */}
