@@ -40,9 +40,6 @@ export class MetaTag extends React.Component {
       case "issues":
         icon = "exclamation-triangle";
         break;
-      case "downvotes":
-        icon = "thumbs-down";
-        break;
       case "runs":
         icon = "star";
         suffix = " runs";

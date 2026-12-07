@@ -54,7 +54,6 @@ const runConfig = {
       nr_of_likes: { raw: {} },
       nr_of_downloads: { raw: {} },
       nr_of_issues: { raw: {} },
-      nr_of_downvotes: { raw: {} },
     },
     disjunctiveFacets: [
       "run_task.source_data.name.keyword",

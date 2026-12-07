@@ -11,7 +11,6 @@ import {
   Heart,
   CloudDownload,
   MessageCircle,
-  ThumbsDown,
   Eye,
   EyeOff,
 } from "lucide-react";
@@ -43,7 +42,6 @@ interface Run {
   nr_of_likes?: number;
   nr_of_downloads?: number;
   nr_of_issues?: number;
-  nr_of_downvotes?: number;
 }
 
 interface RunHeaderProps {
@@ -178,13 +176,6 @@ export function RunHeader({ run }: RunHeaderProps) {
               <MessageCircle className="h-4 w-4 text-orange-500" />
               {run.nr_of_issues || 0} issues
             </span>
-
-            {(run.nr_of_downvotes ?? 0) > 0 && (
-              <span className="flex items-center gap-1" title="downvotes">
-                <ThumbsDown className="h-4 w-4 text-red-500" />
-                {run.nr_of_downvotes} downvotes
-              </span>
-            )}
           </div>
         </div>
       </div>

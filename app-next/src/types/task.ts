@@ -10,7 +10,6 @@ export interface Task {
 
   // Stats
   nr_of_likes?: number;
-  nr_of_downvotes?: number;
   nr_of_issues?: number;
   nr_of_downloads?: number;
 

@@ -60,7 +60,6 @@ interface Run {
   nr_of_likes?: number;
   nr_of_downloads?: number;
   nr_of_issues?: number;
-  nr_of_downvotes?: number;
   setup_string?: string;
 }
 
