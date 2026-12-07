@@ -71,12 +71,61 @@ const Drawer = styled.div`
   }
 `;
 
+
+
+const renderWithHtmlLinks = (text) => {
+  // The banner can contain <a></a> links. Make sure they are displayed as a link.
+
+  if (!text) return null;
+  // Matches <a href="https://...">Link Text</a>
+  const anchorRegex = /<a\s+(?:[^>]*?\s+)?href=(["'])(https?:\/\/.*?)\1[^>]*>(.*?)<\/a>/gi;
+  const parts = [];
+  let lastIndex = 0;
+  let match;
+
+  while ((match = anchorRegex.exec(text)) !== null) {
+    // Plain text before the tag
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+
+    const url = match[2];
+    const linkText = match[3];
+
+    // The anchor
+    parts.push(
+      <a
+        key={match.index}
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {linkText}
+      </a>
+    );
+
+    lastIndex = anchorRegex.lastIndex;
+  }
+
+  // Remaining text, after last link
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts;
+};
+
+
+const DO_USE_BANNER = process.env.REACT_APP_BANNER_TEXT != null && process.env.REACT_APP_BANNER_TEXT?.trim() !== "" || false;
+const BANNER_TEXT = renderWithHtmlLinks(process.env.REACT_APP_BANNER_TEXT || "");
+
+
 function Main(props) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSearch, setActiveSearch] = useState(false);
   const [mode, setMode] = useState("wide");
 
-  const [bannerOpen, setBannerOpen] = React.useState(true);
+  const [bannerOpen, setBannerOpen] = React.useState(DO_USE_BANNER);
   const handleBannerClose = () => {
     setBannerOpen(false);
   };
@@ -143,10 +192,7 @@ function Main(props) {
               severity="info"
               sx={{ width: '100%'}}
             >
-                UPDATE: OpenML will be in read-only mode Nov 30-Dec 7 for maintenance. We apologise for this inconvenience. Further information will be shared{" "}
-                <a href="https://github.com/orgs/openml/discussions/40">
-                  here.
-                </a>
+                {BANNER_TEXT}
             </Alert>
           </Snackbar>}
           <Drawer drawerWidth={context.drawerWidth} open={false}>
