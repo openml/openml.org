@@ -95,7 +95,7 @@ const renderWithHtmlLinks = (text) => {
     // The anchor
     parts.push(
       <a
-        key={match.index}
+        key={match.index}  // This is necessary because a list of plain text string mixed with JSX elements (the tags). The JSX elements need a key tag - which will not be present in the resulting html tags.
         href={url}
         target="_blank"
         rel="noopener noreferrer"
