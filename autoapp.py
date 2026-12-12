@@ -49,35 +49,35 @@ def page_not_found(e):
     # https://stackoverflow.com/questions/14023864/flask-url-route-route-all-other-urls-to-some-function
     print("error handler reached!")
     print(request.url)
-    if "/d/" in request.url:
+    if request.path.startswith("/d/"):
         print("Data in URL")
         url = str(request.url)
         url = url.split("/d/")
         return redirect(
             os.environ.get("REDIRECT_URL") + "/search?type=data&sort=runs&id=" + url[1]
         )
-    elif "/t/" in request.url:
+    elif request.path.startswith("/t/"):
         print("Task in URL")
         url = str(request.url)
         url = url.split("/t/")
         return redirect(
             os.environ.get("REDIRECT_URL") + "/search?type=task&sort=runs&id=" + url[1]
         )
-    elif "/f/" in request.url:
+    elif request.path.startswith("/f/"):
         print("Flow in URL")
         url = str(request.url)
         url = url.split("/f/")
         return redirect(
             os.environ.get("REDIRECT_URL") + "/search?type=flow&sort=runs&id=" + url[1]
         )
-    elif "/r/" in request.url:
+    elif request.path.startswith("/r/"):
         print("Run in URL")
         url = str(request.url)
         url = url.split("/r/")
         return redirect(
             os.environ.get("REDIRECT_URL") + "/search?type=run&sort=date&id=" + url[1]
         )
-    elif "/s/" in request.url:
+    elif request.path.startswith("/s/"):
         print("Study in URL")
         url = str(request.url)
         url = url.split("/s/")
@@ -87,7 +87,7 @@ def page_not_found(e):
             + "/search?type=study&study_type=run&id="
             + url
         )
-    elif "/u/" in request.url:
+    elif request.path.startswith("/u/"):
         print("User in URL")
         url = str(request.url)
         url = url.split("/u/")
