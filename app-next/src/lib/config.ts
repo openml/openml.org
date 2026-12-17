@@ -39,7 +39,4 @@ export const APP_CONFIG = {
   get esServer() {
     return getConfig("NEXT_PUBLIC_ELASTICSEARCH_SERVER");
   },
-  get minioUrl() {
-    return getConfig("NEXT_PUBLIC_URL_MINIO");
-  },
 };

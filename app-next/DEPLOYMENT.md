@@ -33,9 +33,6 @@ NEXT_PUBLIC_URL_API=https://www.openml.org/api/v1
 # Elasticsearch
 NEXT_PUBLIC_ELASTICSEARCH_SERVER=https://www.openml.org/es
 
-# MinIO (File Storage)
-NEXT_PUBLIC_URL_MINIO=https://www.openml.org/data
-
 # Node Environment
 NODE_ENV=production
 NEXT_TELEMETRY_DISABLED=1
@@ -166,7 +163,6 @@ NEXT_PUBLIC_URL_API=https://your-backend.railway.app/api/v1
 **Issue**: Images not loading
 
 - **Solution**: Verify `remotePatterns` in `next.config.ts`
-- Check MinIO URL is correct
 
 ### Performance Issues
 
