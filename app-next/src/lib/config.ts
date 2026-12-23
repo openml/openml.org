@@ -30,4 +30,3 @@ export const getConfig = (key: string): string => {
   // Server-side: Read from the container's process.env
   return process.env[key] || "";
 };
-

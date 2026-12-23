@@ -6,7 +6,6 @@ for FILENAME in /app/server/src/client/app/build/static/js/*.js; do
 	sed "s*<REACT_APP_URL_API>*${REACT_APP_URL_API:-http://localhost:8000/api/}*g" --in-place ${FILENAME}
 	sed "s*<REACT_APP_URL_ELASTICSEARCH>*${REACT_APP_URL_ELASTICSEARCH:-http://localhost:8000/es/}*g" --in-place ${FILENAME}
 	sed "s*<REACT_APP_ELASTICSEARCH_VERSION_MAYOR>*${REACT_APP_ELASTICSEARCH_VERSION_MAYOR:-6}*g" --in-place ${FILENAME}
-	sed "s*<REACT_APP_URL_MINIO>*${REACT_APP_URL_MINIO:-http://localhost:8000/data/}*g" --in-place ${FILENAME}
 	sed "s*<REACT_APP_BANNER_TEXT>*${REACT_APP_BANNER_TEXT:-}*g" --in-place ${FILENAME}
 done
 
